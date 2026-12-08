@@ -1,9 +1,15 @@
 import "./modal.css";
 
-const addTaskBtn = document.querySelector(".add-task");
-// addTaskBtn.addEventListener("click", openTaskForm);
+const addTaskBtn = document.querySelector(".add-task-btn");
+// const addTaskForm = document.querySelector("");
 
-// function openTaskForm() {
-//   const dialog = document.createElement("dialog");
-//   dialog.classList.add("add-task-form");
-// }
+addTaskBtn.addEventListener("click", toggleForm);
+
+function toggleForm() {
+  const dialog = document.querySelector("dialog");
+  if (dialog.open) {
+    dialog.close();
+  } else {
+    dialog.showModal();
+  }
+}
