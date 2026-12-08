@@ -10,9 +10,45 @@
     <div class="search"></div>
     <div class="main">
       <div class="header"></div>
-      <button class="add-task pointer">+ Add Task</button>
+      <button class="add-task-btn pointer">+ Add Task</button>
       <div class="summary"></div>
       <div class="tasks" id="active-tasks"></div>
+      <dialog class="modal" open>
+        <div class="modal-content">
+          <form action="" method="post" class="add-task-form">
+            <h2>Add New Task</h2>
+            <div class="form-field">
+              <label for="title">Task Title</label>
+              <input type="text" name="title" id="title" required />
+            </div>
+            <div class="form-field">
+              <label for="description">Description</label>
+              <textarea
+                name="description"
+                id="description"
+                rows="3"
+                required
+              ></textarea>
+            </div>
+            <div class="form-field">
+              <label for="dueDate">Due Date</label>
+              <input type="date" name="dueDate" id="dueDate" required />
+            </div>
+            <div class="form-field">
+              <label for="priority">Priority</label>
+              <select name="priority" id="priority">
+                <option value="high">High</option>
+                <option value="medium" selected>Medium</option>
+                <option value="low">Low</option>
+              </select>
+            </div>
+            <div class="actions">
+              <button>Cancel</button>
+              <button type="submit">Create Task</button>
+            </div>
+          </form>
+        </div>
+      </dialog>
     </div>
   </body>
 </html>
