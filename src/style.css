@@ -1,0 +1,20 @@
+.pointer {
+  cursor: pointer;
+}
+
+.task {
+  display: flex;
+  justify-content: space-between;
+}
+
+.task-left {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+}
+
+.task-right {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
