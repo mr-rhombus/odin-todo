@@ -1,5 +1,40 @@
-.pointer {
-  cursor: pointer;
+.modal {
+  border: none;
+  border-radius: 8px;
+  padding: 0;
+  max-width: 400px;
+  width: 90%;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+.modal-content {
+  padding: 30px;
+}
+
+.add-task-form {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+form h2 {
+  margin: 0;
+}
+
+form textarea {
+  resize: none;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+form .actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
 }
 
 .task {
@@ -17,4 +52,8 @@
   display: flex;
   justify-content: flex-end;
   align-items: center;
+}
+
+.pointer {
+  cursor: pointer;
 }

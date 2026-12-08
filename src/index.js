@@ -1,6 +1,8 @@
 import "./style.css";
 
-const mainDiv = document.querySelector(".main");
+const addTaskBtn = document.querySelector(".add-task");
+// addTaskBtn.addEventListener("click", openTaskForm);
+
 const tasksDiv = document.getElementById("active-tasks");
 
 class Task {
@@ -35,5 +37,10 @@ class Task {
     return taskDiv;
   }
 }
+
+// function openTaskForm() {
+//   const dialog = document.createElement("dialog");
+//   dialog.classList.add("add-task-form");
+// }
 
 tasksDiv.appendChild(new Task("Title", "Desc", "12/9/26", "High").create());
