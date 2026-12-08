@@ -3,28 +3,37 @@ import "./style.css";
 const mainDiv = document.querySelector(".main");
 const tasksDiv = document.getElementById("active-tasks");
 
-function createTask(name) {
-  const taskDiv = document.createElement("div");
-  taskDiv.classList.add("task");
-  const taskLeft = document.createElement("div");
-  taskLeft.classList.add("task-left");
-  const checkBox = document.createElement("input");
-  checkBox.type = "checkbox";
-  const taskName = document.createElement("div");
-  taskName.classList.add("task-name");
-  taskName.textContent = name;
-  const taskRight = document.createElement("div");
-  taskRight.classList.add("task-right");
-  const dueDt = document.createElement("div");
-  dueDt.textContent = "Tomorrow";
+class Task {
+  constructor(title, description, dueDate, priority) {
+    this.title = title;
+    this.description = description;
+    this.dueDate = dueDate;
+    this.priority = priority;
+  }
 
-  taskLeft.appendChild(checkBox);
-  taskLeft.appendChild(taskName);
-  taskRight.appendChild(dueDt);
-  taskDiv.appendChild(taskLeft);
-  taskDiv.appendChild(taskRight);
+  create() {
+    const taskDiv = document.createElement("div");
+    taskDiv.classList.add("task");
+    const taskLeft = document.createElement("div");
+    taskLeft.classList.add("task-left");
+    const checkBox = document.createElement("input");
+    checkBox.type = "checkbox";
+    const taskTitle = document.createElement("div");
+    taskTitle.classList.add("task-title");
+    taskTitle.textContent = this.title;
+    const taskRight = document.createElement("div");
+    taskRight.classList.add("task-right");
+    const dueDt = document.createElement("div");
+    dueDt.textContent = this.dueDate;
 
-  return taskDiv;
+    taskLeft.appendChild(checkBox);
+    taskLeft.appendChild(taskTitle);
+    taskRight.appendChild(dueDt);
+    taskDiv.appendChild(taskLeft);
+    taskDiv.appendChild(taskRight);
+
+    return taskDiv;
+  }
 }
 
-tasksDiv.appendChild(createTask("New task 1"));
+tasksDiv.appendChild(new Task("Title", "Desc", "12/9/26", "High").create());
