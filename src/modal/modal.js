@@ -7,7 +7,11 @@ addTaskBtn.addEventListener("click", toggleForm);
 const addTaskForm = document.querySelector(".add-task-form");
 addTaskForm.addEventListener("submit", (event) => addTask(event));
 
+const dialogEl = document.querySelector("dialog.modal");
 const dueDateInput = document.getElementById("dueDate");
+
+const cancelBtn = document.querySelector("button.cancel-btn");
+cancelBtn.addEventListener("click", () => dialogEl.close());
 
 function toggleForm() {
   const dialog = document.querySelector("dialog");
@@ -36,4 +40,5 @@ function addTask(event) {
     ),
   );
   console.log(tasks);
+  dialogEl.close();
 }
