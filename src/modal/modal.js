@@ -27,5 +27,12 @@ function toggleForm() {
 function addTask(event) {
   event.preventDefault();
   const formData = new FormData(addTaskForm);
-  console.log(new Task(formData.values()));
+  tasks.push(
+    new Task(
+      formData.get("title"),
+      formData.get("description"),
+      formData.get("dueDate"),
+      formData.get("priority"),
+    ),
+  );
 }
