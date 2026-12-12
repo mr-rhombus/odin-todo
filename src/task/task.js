@@ -49,6 +49,4 @@ class TaskBank {
   }
 }
 
-const tasks = new TaskBank();
-
-export { Task, tasks };
+export { Task, TaskBank };
