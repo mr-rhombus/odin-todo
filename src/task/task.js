@@ -1,9 +1,8 @@
 import "./task.css";
 
-const tasks = [];
-
 class Task {
   constructor(title, description, dueDate, priority) {
+    this.id = crypto.randomUUID();
     this.title = title;
     this.description = description;
     this.dueDate = dueDate;
@@ -35,5 +34,21 @@ class Task {
     return taskDiv;
   }
 }
+
+class TaskBank {
+  constructor() {
+    this._bank = [];
+  }
+
+  add(task) {
+    this._bank.push(task);
+  }
+
+  remove(task) {
+    this._bank = this._bank.filter((el) => el.id !== task.id);
+  }
+}
+
+const tasks = new TaskBank();
 
 export { Task, tasks };

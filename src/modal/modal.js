@@ -27,7 +27,7 @@ function toggleForm() {
 function addTask(event) {
   event.preventDefault();
   const formData = new FormData(addTaskForm);
-  tasks.push(
+  tasks.add(
     new Task(
       formData.get("title"),
       formData.get("description"),
@@ -35,4 +35,5 @@ function addTask(event) {
       formData.get("priority"),
     ),
   );
+  console.log(tasks);
 }
