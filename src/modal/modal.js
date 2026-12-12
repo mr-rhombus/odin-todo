@@ -1,5 +1,5 @@
 import "./modal.css";
-import { Task, tasks } from "../task/task.js";
+import { Task } from "../task/task.js";
 
 const addTaskBtn = document.querySelector(".add-task-btn");
 addTaskBtn.addEventListener("click", toggleForm);
@@ -31,14 +31,14 @@ function toggleForm() {
 function addTask(event) {
   event.preventDefault();
   const formData = new FormData(addTaskForm);
-  tasks.add(
-    new Task(
-      formData.get("title"),
-      formData.get("description"),
-      formData.get("dueDate"),
-      formData.get("priority"),
-    ),
-  );
-  console.log(tasks);
+  // tasks.add(
+  //   new Task(
+  //     formData.get("title"),
+  //     formData.get("description"),
+  //     formData.get("dueDate"),
+  //     formData.get("priority"),
+  //   ),
+  // );
+  // console.log(tasks);
   dialogEl.close();
 }
