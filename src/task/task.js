@@ -1,3 +1,4 @@
+import { renderActions } from "../modal/modal.js";
 import "./task.css";
 import "../modal/modal.css";
 
@@ -62,9 +63,6 @@ function renderTaskForm() {
   h2.textContent = "Add new Task";
   form.appendChild(h2);
 
-  //-------------//
-  // Form fields //
-  //-------------//
   // Title
   const titleDiv = document.createElement("div");
   titleDiv.classList.add("form-field");
@@ -136,25 +134,7 @@ function renderTaskForm() {
   form.appendChild(prioDiv);
 
   // Actions bar render + functionality
-  const actionsDiv = document.createElement("div");
-  actionsDiv.classList.add("actions");
-  form.appendChild(actionsDiv);
-
-  const cancelBtn = document.createElement("button");
-  cancelBtn.type = "button";
-  cancelBtn.class = "cancel-btn";
-  cancelBtn.textContent = "Cancel";
-  actionsDiv.appendChild(cancelBtn);
-  cancelBtn.addEventListener("click", () => {
-    document.querySelector("dialog").close();
-    // Clear form content
-    document.querySelector(".modal-content").replaceChildren();
-  });
-
-  const submitBtn = document.createElement("button");
-  submitBtn.type = "submit";
-  submitBtn.textContent = "Create Task";
-  submitBtn.addEventListener("click", (event) => addTask(event));
+  form.appendChild(renderActions("Create Task", addTask));
 }
 
 function addTask(event) {
