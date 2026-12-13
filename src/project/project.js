@@ -1,4 +1,4 @@
-import { TaskBank } from "./task/task.js";
+import { TaskBank } from "../task/task.js";
 
 const PROJECTS = [];
 
@@ -24,4 +24,6 @@ class Project {
   }
 }
 
-export { PROJECTS };
+function renderProjectForm() {}
+
+export { PROJECTS, renderProjectForm };
