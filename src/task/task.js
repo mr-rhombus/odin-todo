@@ -139,17 +139,16 @@ function renderTaskForm() {
 
 function addTask(event) {
   event.preventDefault();
-  const formData = new FormData(addTaskForm);
-  // tasks.add(
-  //   new Task(
-  //     formData.get("title"),
-  //     formData.get("description"),
-  //     formData.get("dueDate"),
-  //     formData.get("priority"),
-  //   ),
-  // );
-  // console.log(tasks);
-  dialogEl.close();
+  const form = document.querySelector("form");
+  const formData = new FormData(form);
+  const task = new Task(
+    formData.get("title"),
+    formData.get("description"),
+    formData.get("dueDate"),
+    formData.get("priority"),
+  );
+  console.log(task);
+  document.querySelector("dialog").close();
 }
 
 export { Task, TaskBank, renderTaskForm };

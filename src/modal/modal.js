@@ -1,11 +1,8 @@
-function toggleForm(renderFn) {
-  const dialog = document.querySelector("dialog");
-  if (dialog.open) {
-    dialog.close();
-  } else {
-    renderFn ? renderFn() : null;
-    dialog.showModal();
-  }
+const dialog = document.querySelector("dialog");
+
+function openModal(renderFn) {
+  renderFn();
+  dialog.showModal();
 }
 
 function renderActions(submitBtnText, submitHandler) {
@@ -34,4 +31,4 @@ function renderActions(submitBtnText, submitHandler) {
   return actionsDiv;
 }
 
-export { toggleForm, renderActions };
+export { openModal, renderActions };
