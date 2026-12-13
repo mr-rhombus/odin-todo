@@ -11,40 +11,33 @@
     <div class="main">
       <div class="header"></div>
       <button class="add-task-btn pointer">+ Add Task</button>
+      <button class="add-project-btn pointer">+ Add Project</button>
       <div class="summary"></div>
       <div class="tasks" id="active-tasks"></div>
-      <dialog class="modal">
+      <dialog class="modal" id="task" closedby="any">
+        <div class="modal-content"></div>
+      </dialog>
+      <dialog class="modal" id="project">
         <div class="modal-content">
-          <form action="" method="post" class="add-task-form">
-            <h2>Add New Task</h2>
-            <div class="form-field">
-              <label for="title">Task Title</label>
-              <input type="text" name="title" id="title" required />
-            </div>
-            <div class="form-field">
-              <label for="description">Description</label>
-              <textarea
-                name="description"
-                id="description"
-                rows="3"
-                required
-              ></textarea>
-            </div>
-            <div class="form-field">
-              <label for="dueDate">Due Date</label>
-              <input type="date" name="dueDate" id="dueDate" required />
-            </div>
-            <div class="form-field">
-              <label for="priority">Priority</label>
-              <select name="priority" id="priority">
-                <option value="high">High</option>
-                <option value="medium" selected>Medium</option>
-                <option value="low">Low</option>
-              </select>
+          <form action="" method="post" class="project-form">
+            <h2>Add New Project</h2>
+            <div class="flex-row">
+              <div class="form-field">
+                <label for="icon">Icon</label>
+                <select name="icon" id="icon">
+                  <option value="high">High</option>
+                  <option value="medium" selected>Medium</option>
+                  <option value="low">Low</option>
+                </select>
+              </div>
+              <div class="form-field flex-1">
+                <label for="title">Project Title</label>
+                <input type="text" name="title" id="title" required />
+              </div>
             </div>
             <div class="actions">
               <button type="button" class="cancel-btn">Cancel</button>
-              <button type="submit">Create Task</button>
+              <button type="submit">Create Project</button>
             </div>
           </form>
         </div>
