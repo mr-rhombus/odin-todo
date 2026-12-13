@@ -148,7 +148,6 @@ function addTask(event) {
     formData.get("priority"),
   );
   console.log(task);
-  document.querySelector("dialog").close();
 }
 
 export { Task, TaskBank, renderTaskForm };

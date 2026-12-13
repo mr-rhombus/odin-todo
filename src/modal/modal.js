@@ -5,6 +5,11 @@ function openModal(renderFn) {
   dialog.showModal();
 }
 
+function closeModal() {
+  dialog.close();
+  document.querySelector(".modal-content").replaceChildren();
+}
+
 function renderActions(submitBtnText, submitHandler) {
   const actionsDiv = document.createElement("div");
   actionsDiv.classList.add("actions");
@@ -14,19 +19,19 @@ function renderActions(submitBtnText, submitHandler) {
   cancelBtn.type = "button";
   cancelBtn.class = "cancel-btn";
   cancelBtn.textContent = "Cancel";
-  cancelBtn.addEventListener("click", () => {
-    document.querySelector("dialog").close();
-    // Clear form content
-    document.querySelector(".modal-content").replaceChildren();
-  });
+  cancelBtn.addEventListener("click", () => closeModal());
   actionsDiv.appendChild(cancelBtn);
 
   // Submit
   const submitBtn = document.createElement("button");
   submitBtn.type = "submit";
   submitBtn.textContent = submitBtnText;
-  submitBtn.addEventListener("click", (event) => submitHandler(event));
   actionsDiv.appendChild(submitBtn);
+  const form = document.querySelector("form");
+  form.addEventListener("submit", (event) => {
+    submitHandler(event);
+    closeModal();
+  });
 
   return actionsDiv;
 }
