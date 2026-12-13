@@ -52,8 +52,6 @@ class TaskBank {
 }
 
 function renderTaskForm() {
-  document.querySelector(".modal-content").replaceChildren();
-
   const form = document.createElement("form");
   form.method = "post";
   form.class = "task-form";

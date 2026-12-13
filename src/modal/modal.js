@@ -1,6 +1,10 @@
 const dialog = document.querySelector("dialog");
+const modalContentDiv = document.querySelector(".modal-content");
 
 function openModal(renderFn) {
+  // Handle dialog closes by clicking outside of it
+  modalContentDiv.replaceChildren();
+
   renderFn();
   dialog.showModal();
 }
