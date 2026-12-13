@@ -1,4 +1,5 @@
 import "./task.css";
+import "../modal/modal.css";
 
 class Task {
   constructor(title, description, dueDate, priority) {

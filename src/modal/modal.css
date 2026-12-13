@@ -11,7 +11,7 @@
   padding: 30px;
 }
 
-.add-task-form {
+form {
   display: flex;
   flex-direction: column;
   gap: 25px;
@@ -35,4 +35,13 @@ form .actions {
   display: flex;
   justify-content: flex-end;
   gap: 10px;
+}
+
+.flex-row {
+  display: flex;
+  gap: 20px;
+}
+
+.flex-1 {
+  flex: 1;
 }
