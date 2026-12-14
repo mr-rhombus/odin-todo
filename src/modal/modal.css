@@ -37,9 +37,15 @@ form .actions {
   gap: 10px;
 }
 
+.icon-select {
+  appearance: none;
+  padding: 8px;
+}
+
 .flex-row {
   display: flex;
   gap: 20px;
+  align-items: center;
 }
 
 .flex-1 {
