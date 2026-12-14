@@ -54,7 +54,6 @@ class TaskBank {
 function renderTaskForm() {
   const form = document.createElement("form");
   form.method = "post";
-  form.class = "task-form";
   document.querySelector(".modal-content").appendChild(form);
 
   const h2 = document.createElement("h2");
@@ -131,7 +130,7 @@ function renderTaskForm() {
   prioDiv.appendChild(prioSelect);
   form.appendChild(prioDiv);
 
-  // Actions bar render + functionality
+  // Actions bar
   form.appendChild(renderActions("Create Task", addTask));
 }
 
