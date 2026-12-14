@@ -1,5 +1,6 @@
 import { renderActions } from "../modal/modal.js";
 import { TaskBank } from "../task/task.js";
+import { projectRenderer } from "../sidebar/sidebar.js";
 
 const PROJECTS = [];
 
@@ -22,6 +23,10 @@ class Project {
   edit(project) {
     this.delete(project);
     this.add(project);
+  }
+
+  getTaskCount() {
+    return this._tasks.length;
   }
 }
 
@@ -86,6 +91,7 @@ function renderProjectForm() {
   nameInput.name = "title";
   nameInput.id = "title";
   nameInput.required = true;
+  nameInput.autofocus = true;
   nameDiv.appendChild(nameInput);
   iconNameParent.appendChild(nameDiv);
 
@@ -98,7 +104,8 @@ function addProject(event) {
   const form = document.querySelector("form");
   const formData = new FormData(form);
   const project = new Project(formData.get("title"), formData.get("icon"));
-  console.log(project);
+  PROJECTS.push(project);
+  projectRenderer.renderProjects(PROJECTS);
 }
 
-export { PROJECTS, renderProjectForm };
+export { renderProjectForm, PROJECTS, iconsMap };
