@@ -45,9 +45,9 @@ function renderProjectForm() {
   h2.textContent = "Add new Project";
   form.appendChild(h2);
 
-  const iconTitleParent = document.createElement("div");
-  iconTitleParent.classList.add("flex-row");
-  form.appendChild(iconTitleParent);
+  const iconNameParent = document.createElement("div");
+  iconNameParent.classList.add("flex-row");
+  form.appendChild(iconNameParent);
 
   // Icon
   const iconDiv = document.createElement("div");
@@ -71,23 +71,23 @@ function renderProjectForm() {
     iconSelect.appendChild(iconOption);
   });
   iconDiv.appendChild(iconSelect);
-  iconTitleParent.appendChild(iconDiv);
+  iconNameParent.appendChild(iconDiv);
 
-  // Title
-  const titleDiv = document.createElement("div");
-  titleDiv.classList.add("form-field");
-  titleDiv.classList.add("flex-1");
-  const titleLabel = document.createElement("label");
-  titleLabel.for = "title";
-  titleLabel.textContent = "Project Title";
-  titleDiv.appendChild(titleLabel);
-  const titleInput = document.createElement("input");
-  titleInput.type = "text";
-  titleInput.name = "title";
-  titleInput.id = "title";
-  titleInput.required = true;
-  titleDiv.appendChild(titleInput);
-  iconTitleParent.appendChild(titleDiv);
+  // Name
+  const nameDiv = document.createElement("div");
+  nameDiv.classList.add("form-field");
+  nameDiv.classList.add("flex-1");
+  const nameLabel = document.createElement("label");
+  nameLabel.for = "title";
+  nameLabel.textContent = "Project Name";
+  nameDiv.appendChild(nameLabel);
+  const nameInput = document.createElement("input");
+  nameInput.type = "text";
+  nameInput.name = "title";
+  nameInput.id = "title";
+  nameInput.required = true;
+  nameDiv.appendChild(nameInput);
+  iconNameParent.appendChild(nameDiv);
 
   // Actions bar
   form.appendChild(renderActions("Create Project", addProject));
@@ -95,11 +95,10 @@ function renderProjectForm() {
 
 function addProject(event) {
   event.preventDefault();
-  console.log("submitted yay");
-  // const form = document.querySelector("form");
-  // const formData = new FormData(form);
-  // const project = new Project(formData.get("icon"), formData.get("title"));
-  // console.log(project);
+  const form = document.querySelector("form");
+  const formData = new FormData(form);
+  const project = new Project(formData.get("title"), formData.get("icon"));
+  console.log(project);
 }
 
 export { PROJECTS, renderProjectForm };
