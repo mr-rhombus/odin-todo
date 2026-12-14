@@ -15,12 +15,11 @@ body {
 
 .title {
   background-color: #1d2839;
-  border-bottom: 0.5px solid #e4e5e8;
+  border-bottom: 1px solid rgb(48 54 71);
 }
 
 .header {
-  border-bottom: 0.5px solid #e4e5e8;
-  background-color: #f9fafc;
+  border-bottom: 1px solid rgb(239 241 243);
 }
 
 .sidebar {
