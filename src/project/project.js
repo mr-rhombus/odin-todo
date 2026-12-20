@@ -3,7 +3,7 @@ import { TaskBank } from "../task/task.js";
 import { projectRenderer } from "../sidebar/sidebar.js";
 import "./project.css";
 
-const PROJECTS = [];
+localStorage.setItem("projects", "[]");
 
 class Project {
   constructor(name, icon) {
@@ -14,11 +14,15 @@ class Project {
   }
 
   add(project) {
-    PROJECTS.push(project);
+    const projects = JSON.parse(localStorage.getItem("projects"));
+    projects.push(project);
+    localStorage.setItem("project", JSON.stringify(projects));
   }
 
   delete(project) {
-    PROJECTS = PROJECTS.filter((el) => el.id !== project.id);
+    const projects = JSON.parse(localStorage.getItem("projects"));
+    projects = projects.filter((el) => el.id !== project.id);
+    localStorage.setItem("projects", JSON.stringify(projects));
   }
 
   edit(project) {
@@ -105,10 +109,13 @@ function addProject(event) {
   const form = document.querySelector("form");
   const formData = new FormData(form);
   const project = new Project(formData.get("title"), formData.get("icon"));
-  PROJECTS.push(project);
+  // Persistence
+  const projects = JSON.parse(localStorage.getItem("projects"));
+  projects.push(project);
+  localStorage.setItem("projects", JSON.stringify(projects));
   // Render in DOM
   projectRenderer.renderProject(project);
   projectRenderer.setSelectedProject(-1); // Newly added project is selected
 }
 
-export { renderProjectForm, PROJECTS, iconsMap };
+export { renderProjectForm, iconsMap };

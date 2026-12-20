@@ -8,11 +8,11 @@ class ProjectRenderer {
     this._selectedProjectId = null;
   }
 
-  renderAllProjects(projects) {
+  renderAllProjects() {
+    const projects = JSON.parse(localStorage.getItem("projects"));
     projects.forEach((project) => {
       this.renderProject(project);
     });
-
     this.setSelectedProject(0);
   }
 
