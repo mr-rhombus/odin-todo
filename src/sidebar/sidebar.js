@@ -5,20 +5,20 @@ const projectsDiv = document.querySelector(".projects");
 
 class ProjectRenderer {
   constructor() {
-    this._projectIDs = [];
+    this._selectedProjectId = null;
   }
 
-  renderProjects(projects) {
+  renderAllProjects(projects) {
     projects.forEach((project) => {
-      if (!this._projectIDs.includes(project.id)) {
-        this._projectIDs.push(project.id);
-        projectsDiv.appendChild(this._renderProject(project));
-      }
+      this.renderProject(project);
     });
+
+    this.setSelectedProject(0);
   }
 
-  _renderProject(project) {
+  renderProject(project) {
     const container = document.createElement("div");
+    container.classList.add("project");
 
     const leftDiv = document.createElement("div");
     container.appendChild(leftDiv);
@@ -34,7 +34,19 @@ class ProjectRenderer {
     taskCnt.textContent = project.getTaskCount();
     container.appendChild(taskCnt);
 
-    return container;
+    projectsDiv.appendChild(container);
+  }
+
+  setSelectedProject(index) {
+    const projects = document.querySelectorAll(".project");
+    index = index == -1 ? projects.length - 1 : index;
+    projects.forEach((project, ix) => {
+      if (ix !== index) {
+        project.classList.remove("selected-project");
+      } else {
+        project.classList.add("selected-project");
+      }
+    });
   }
 }
 

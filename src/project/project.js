@@ -1,6 +1,7 @@
 import { renderActions } from "../modal/modal.js";
 import { TaskBank } from "../task/task.js";
 import { projectRenderer } from "../sidebar/sidebar.js";
+import "./project.css";
 
 const PROJECTS = [];
 
@@ -105,7 +106,9 @@ function addProject(event) {
   const formData = new FormData(form);
   const project = new Project(formData.get("title"), formData.get("icon"));
   PROJECTS.push(project);
-  projectRenderer.renderProjects(PROJECTS);
+  // Render in DOM
+  projectRenderer.renderProject(project);
+  projectRenderer.setSelectedProject(-1); // Newly added project is selected
 }
 
 export { renderProjectForm, PROJECTS, iconsMap };

@@ -1,3 +1,7 @@
 .project-form {
   display: flex;
 }
+
+.selected-project {
+  color: yellow;
+}

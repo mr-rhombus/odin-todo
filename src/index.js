@@ -10,4 +10,4 @@ addTaskBtn.addEventListener("click", () => openModal(renderTaskForm));
 const addProjectBtn = document.querySelector(".add-project-btn");
 addProjectBtn.addEventListener("click", () => openModal(renderProjectForm));
 
-projectRenderer.renderProjects(PROJECTS);
+projectRenderer.renderAllProjects(PROJECTS);
