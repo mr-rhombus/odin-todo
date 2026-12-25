@@ -41,20 +41,6 @@ class Task {
   }
 }
 
-class TaskBank {
-  constructor() {
-    this._bank = [];
-  }
-
-  add(task) {
-    this._bank.push(task);
-  }
-
-  remove(task) {
-    this._bank = this._bank.filter((el) => el.id !== task.id);
-  }
-}
-
 function renderTaskForm() {
   const form = document.createElement("form");
   form.method = "post";

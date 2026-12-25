@@ -1,5 +1,4 @@
 import { renderActions } from "../modal/modal.js";
-import { TaskBank } from "../task/task.js";
 import { projectRenderer } from "../sidebar/sidebar.js";
 import "./project.css";
 
@@ -10,7 +9,6 @@ class Project {
     this.id = crypto.randomUUID();
     this.name = name;
     this.icon = icon;
-    this._tasks = new TaskBank();
   }
 
   add(project) {
