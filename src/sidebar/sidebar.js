@@ -1,4 +1,5 @@
 import { iconsMap } from "../project/project.js";
+import { SELECTED_PROJECT_ID, setSelectedProjectID } from "../index.js";
 import "./sidebar.css";
 
 const projectsDiv = document.querySelector(".projects");
@@ -45,6 +46,7 @@ class ProjectRenderer {
         project.classList.remove("selected-project");
       } else {
         project.classList.add("selected-project");
+        setSelectedProjectID(project.id);
       }
     });
   }

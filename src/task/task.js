@@ -1,10 +1,14 @@
 import { renderActions } from "../modal/modal.js";
+import { SELECTED_PROJECT_ID } from "../index.js";
 import "./task.css";
 import "../modal/modal.css";
 
+localStorage.setItem("tasks", "[]");
+
 class Task {
-  constructor(title, description, dueDate, priority) {
+  constructor(title, description, dueDate, priority, projectId) {
     this.id = crypto.randomUUID();
+    this.projectId = projectId;
     this.title = title;
     this.description = description;
     this.dueDate = dueDate;
@@ -135,6 +139,7 @@ function renderTaskForm() {
 }
 
 function addTask(event) {
+  // Retrieve form data
   event.preventDefault();
   const form = document.querySelector("form");
   const formData = new FormData(form);
@@ -143,8 +148,12 @@ function addTask(event) {
     formData.get("description"),
     formData.get("dueDate"),
     formData.get("priority"),
+    SELECTED_PROJECT_ID,
   );
-  console.log(task);
+
+  const tasks = JSON.parse(localStorage.getItem("tasks"));
+  tasks.push(task);
+  localStorage.setItem("tasks", JSON.stringify(tasks));
 }
 
-export { Task, TaskBank, renderTaskForm };
+export { Task, renderTaskForm };
