@@ -3,8 +3,6 @@ import { SELECTED_PROJECT_ID } from "../index.js";
 import "./task.css";
 import "../modal/modal.css";
 
-localStorage.setItem("tasks", "[]");
-
 class Task {
   constructor(title, description, dueDate, priority, projectId) {
     this.id = crypto.randomUUID();

@@ -2,8 +2,6 @@ import { renderActions } from "../modal/modal.js";
 import { projectRenderer } from "../sidebar/sidebar.js";
 import "./project.css";
 
-localStorage.setItem("projects", "[]");
-
 class Project {
   constructor(name, icon) {
     this.id = crypto.randomUUID();
