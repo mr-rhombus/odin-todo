@@ -1,5 +1,5 @@
 import { iconsMap, getTaskCount } from "../project/project.js";
-import { SELECTED_PROJECT_ID, setSelectedProjectID } from "../index.js";
+import { SELECTED_PROJECT_ID, setSelectedProjectID } from "../state.js";
 import "./sidebar.css";
 
 const projectsDiv = document.querySelector(".projects");
@@ -14,7 +14,8 @@ class ProjectRenderer {
     projects.forEach((project) => {
       this.renderProject(project);
     });
-    this.setSelectedProject(0);
+    const selectedProjectIx = 0;
+    this.setSelectedProject(selectedProjectIx, projects[selectedProjectIx].id);
   }
 
   renderProject(project) {
@@ -38,7 +39,7 @@ class ProjectRenderer {
     projectsDiv.appendChild(container);
   }
 
-  setSelectedProject(index) {
+  setSelectedProject(index, projectId) {
     const projects = document.querySelectorAll(".project");
     index = index == -1 ? projects.length - 1 : index;
     projects.forEach((project, ix) => {
@@ -46,7 +47,7 @@ class ProjectRenderer {
         project.classList.remove("selected-project");
       } else {
         project.classList.add("selected-project");
-        setSelectedProjectID(project.id);
+        setSelectedProjectID(projectId);
       }
     });
   }

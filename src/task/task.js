@@ -1,5 +1,5 @@
 import { renderActions } from "../modal/modal.js";
-import { SELECTED_PROJECT_ID } from "../index.js";
+import { SELECTED_PROJECT_ID } from "../state.js";
 import "./task.css";
 import "../modal/modal.css";
 

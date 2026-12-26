@@ -112,7 +112,7 @@ function addProject(event) {
   localStorage.setItem("projects", JSON.stringify(projects));
   // Render in DOM
   projectRenderer.renderProject(project);
-  projectRenderer.setSelectedProject(-1); // Newly added project is selected
+  projectRenderer.setSelectedProject(-1, project.id); // Newly added project is selected
 }
 
 export { renderProjectForm, iconsMap, getTaskCount };
