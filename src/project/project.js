@@ -25,10 +25,11 @@ class Project {
     this.delete(project);
     this.add(project);
   }
+}
 
-  getTaskCount() {
-    return this._tasks.length;
-  }
+function getTaskCount(projectId) {
+  const tasks = JSON.parse(localStorage.getItem("tasks"));
+  return tasks.filter((t) => (t.projectId = projectId)).length;
 }
 
 const iconsMap = {
@@ -114,4 +115,4 @@ function addProject(event) {
   projectRenderer.setSelectedProject(-1); // Newly added project is selected
 }
 
-export { renderProjectForm, iconsMap };
+export { renderProjectForm, iconsMap, getTaskCount };

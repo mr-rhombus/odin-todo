@@ -1,4 +1,4 @@
-import { iconsMap } from "../project/project.js";
+import { iconsMap, getTaskCount } from "../project/project.js";
 import { SELECTED_PROJECT_ID, setSelectedProjectID } from "../index.js";
 import "./sidebar.css";
 
@@ -32,7 +32,7 @@ class ProjectRenderer {
     leftDiv.appendChild(nameDiv);
 
     const taskCnt = document.createElement("div");
-    taskCnt.textContent = project.getTaskCount();
+    taskCnt.textContent = getTaskCount(project.id);
     container.appendChild(taskCnt);
 
     projectsDiv.appendChild(container);
