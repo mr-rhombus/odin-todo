@@ -29,7 +29,7 @@ class Project {
 
 function getTaskCount(projectId) {
   const tasks = JSON.parse(localStorage.getItem("tasks"));
-  return tasks.filter((t) => (t.projectId = projectId)).length;
+  return tasks.filter((t) => t.projectId === projectId).length;
 }
 
 const iconsMap = {
